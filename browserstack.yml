@@ -1,0 +1,49 @@
+# ── BrowserStack Playwright Configuration ─────────────────────────────────────
+# Docs: https://www.browserstack.com/docs/automate/playwright
+
+userName: ${BROWSERSTACK_USERNAME}
+accessKey: ${BROWSERSTACK_ACCESS_KEY}
+
+buildName: "Playwright Enterprise Framework"
+projectName: "playwright-enterprise-framework"
+
+# ── Browsers & OS Matrix ───────────────────────────────────────────────────────
+browsers:
+  - browser: chrome
+    browserVersion: latest
+    os: Windows
+    osVersion: 11
+
+  - browser: chrome
+    browserVersion: latest
+    os: OS X
+    osVersion: Sonoma
+
+  - browser: edge
+    browserVersion: latest
+    os: Windows
+    osVersion: 11
+
+  - browser: safari
+    browserVersion: latest
+    os: OS X
+    osVersion: Sonoma
+
+  - browser: firefox
+    browserVersion: latest
+    os: Windows
+    osVersion: 11
+
+# ── Run Settings ───────────────────────────────────────────────────────────────
+parallelsPerPlatform: 2
+browserstackLocal: false
+
+# ── Test Filtering ─────────────────────────────────────────────────────────────
+# Use grep to run tagged subsets on BrowserStack
+# npx browserstack-node-sdk playwright test --grep @smoke
+
+# ── Reporting ─────────────────────────────────────────────────────────────────
+testObservability: true
+debug: false
+networkLogs: true
+consoleLogs: warn
